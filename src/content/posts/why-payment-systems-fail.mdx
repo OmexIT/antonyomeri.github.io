@@ -1,0 +1,15 @@
+---
+title: "Why Payment Systems Fail at the Last Mile — and How to Fix It"
+date: "2025-10-15"
+tags: ["Fintech", "Systems Design"]
+excerpt: "The infrastructure that handles the first 99% of a transaction is well-understood. It's the last mile — where money meets the real world — that breaks."
+readTime: "8 min read"
+---
+
+The infrastructure that handles the first 99% of a transaction is well-understood. Card networks, clearing houses, inter-bank settlement rails — decades of engineering have made these systems remarkably resilient. A wire transfer from London to Frankfurt rarely fails. A SWIFT message between correspondent banks is a solved problem. What breaks is almost never the backbone. It's the last mile.
+
+In the African context, the last mile is where a merchant in Addis Ababa tries to accept a payment from a customer who has mobile money but no bank account. It's where a smallholder farmer receives a loan disbursement at 3pm on a Friday and the telco's USSD gateway is down because the integration hasn't been touched since 2018. It's where an agent network relies on paper reconciliation because the digital channel times out under load. These aren't exotic edge cases — they're the default operating environment for hundreds of millions of people.
+
+I've built and maintained payment systems across Kenya and Ethiopia for the better part of a decade. The patterns of failure are consistent enough to describe systematically. Most last-mile failures share three root causes: integration brittleness, state ambiguity, and operational opacity. Integration brittleness is what you get when you connect modern microservices to legacy telco SOAP APIs via one-off adapters with no retry logic and synchronous timeouts. State ambiguity happens when a transaction is deducted at the source but confirmation never arrives — the money is in flight and nobody knows where. Operational opacity is the absence of real-time observability: when something breaks, the support team finds out from a customer complaint, not from an alert.
+
+Fixing these problems is not a question of throwing better technology at them. It's a question of designing for the reality of the environment. Idempotent APIs with deterministic request IDs prevent double-charges on retry. Outbox patterns and event sourcing eliminate state ambiguity by making every state transition durable before it's acted on. Workflow orchestration — tools like Temporal — make long-running payment flows visible, resumable, and auditable in ways that ad hoc code never can be. None of these are new ideas. They're standard practice in mature payment infrastructure. The opportunity in last-mile fintech is to bring that maturity to integrations that have historically been built under time pressure, with underspecified requirements, and without the operational tooling to know when they're failing. That's not a technology problem. It's a discipline problem — and it's one that the next generation of African fintech infrastructure has to solve.
